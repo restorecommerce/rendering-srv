@@ -406,7 +406,7 @@ describe('Testing Rendering-srv', () => {
       );
     });
 
-    it('Should render CSS inline on complex template', async () => {
+    it('should render CSS inline on complex template', async () => {
       const prefix = `${cfg.get('static_server:prefix')}:${cfg.get('static_server:port')}/`;
       // setting static server to serve templates over HTTP
       const root = cfg.get('templates:root');
