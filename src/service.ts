@@ -259,7 +259,7 @@ export class RenderingService {
     const redisClient: RedisClientType<any, any> = createClient(redisConfig);
     redisClient.on('error', (err) => this.logger?.error('Redis client error in subject store', err));
     await redisClient.connect();
-    this.commandService = new CommandInterface(this.server, this.cfg, this.logger, this.events as any, redisClient);
+    this.commandService = new CommandInterface(this.server, this.cfg, this.logger, this.events as any, redisClient as any);
     const serviceNamesCfg = this.cfg.get('serviceNames');
     await this.server.bind(serviceNamesCfg.cis, {
       service: CommandInterfaceServiceDefinition,
@@ -316,8 +316,8 @@ export class RenderingService {
   }
 
   async stop(): Promise<any> {
-    await this.server.stop();
-    await this.events.stop();
-    await this.offsetStore.stop();
+    await this.server.stop().catch(this.logger?.error);
+    await this.events.stop().catch(this.logger?.error);
+    await this.offsetStore.stop().catch(this.logger?.error);
   }
 }

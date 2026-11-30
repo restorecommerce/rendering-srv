@@ -1,13 +1,12 @@
+// @ts-nocheck
 import * as esbuild from 'esbuild'
-import { commonifierPlugin } from '@restorecommerce/dev'
+import config from '@restorecommerce/dev/esbuild.config.mjs'
 
 await esbuild.build({
+  ...config,
   entryPoints: ['./src/start.ts'],
-  bundle: true,
-  platform: 'node',
-  outfile: 'lib/start.cjs',
-  minify: true,
-  treeShaking: true,
-  sourcemap: 'linked',
-  plugins: [commonifierPlugin],
+  outfile: 'dist/start.cjs',
+  tsconfig: 'tsconfig.json',
+  sourcemap: true,
+  external: [],
 });
